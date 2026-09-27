@@ -3,7 +3,7 @@
 Website for **Kinetic Edge High Performance Centre**, Chennai.
 Train Better. Perform Better.
 
-Live: <https://kinetic-edge-wine.vercel.app> · Intended domain: `kineticedge.in` (not assumed live)
+Live: <https://www.kineticedgehpc.com> (the apex 308-redirects to `www`)
 
 ---
 

@@ -21,6 +21,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return routes.map((route) => ({
+    // The homepage is the bare origin, with no trailing slash. Next normalises
+    // every canonical that way and will not emit "<origin>/" even when handed
+    // one, so the sitemap matches the canonical rather than contradicting it.
+    // The two forms address the same URL; what matters is that they agree.
     url: route.path === "/" ? site.url : site.url + route.path,
     lastModified: now,
     changeFrequency: "monthly" as const,

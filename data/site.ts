@@ -15,11 +15,28 @@ import { services } from "./services";
 
 const PHONE_E164 = "+917010053659";
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://kinetic-edge-wine.vercel.app");
+/**
+ * The production origin, written out rather than derived.
+ *
+ * ⚠ DO NOT REINTRODUCE `VERCEL_PROJECT_PRODUCTION_URL` HERE.
+ *
+ * This used to fall back to that variable, which on this project resolves to
+ * the deployment host `kinetic-edge-wine.vercel.app` even though the custom
+ * domain is attached and serving. It therefore won every build, and every
+ * canonical, Open Graph URL, schema.org @id and sitemap entry pointed at the
+ * wrong host — Search Console reported all 12 sitemap URLs as errors on
+ * 27 Sep 2026.
+ *
+ * The apex 308-redirects to `www`, so `www` is the canonical host.
+ */
+const PRODUCTION_URL = "https://www.kineticedgehpc.com";
+
+/**
+ * `NEXT_PUBLIC_SITE_URL` still overrides it, for a staging origin that genuinely
+ * needs to describe itself. Leave it unset on production and on previews: a
+ * preview canonical should point at production, not at the preview.
+ */
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? PRODUCTION_URL;
 
 export const site = {
   legalName: "Kinetic Edge High Performance Centre",
@@ -33,14 +50,9 @@ export const site = {
     "An integrated human performance ecosystem in Chennai — strength & conditioning, physiotherapy & rehabilitation, sport nutrition, sport psychology and recovery.",
 
   /**
-   * Deployed origin — drives every canonical URL, the sitemap, Open Graph and
-   * the schema.org @id, so it must match what the site is actually served from.
-   *
-   * Resolution order:
-   *   1. NEXT_PUBLIC_SITE_URL — set this once the real domain is live.
-   *   2. VERCEL_PROJECT_PRODUCTION_URL — set automatically by Vercel, so a
-   *      fresh deployment gets correct URLs with no configuration at all.
-   *   3. The literal below, as a local-development fallback.
+   * Deployed origin — drives every canonical URL, the sitemap, Open Graph, the
+   * Twitter card and the schema.org @id. It is the single place the production
+   * domain is written; nothing else may hardcode a host.
    */
   url: SITE_URL,
 

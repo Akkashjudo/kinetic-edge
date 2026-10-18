@@ -52,22 +52,28 @@ export const blurPlaceholders: Record<string, string> = {
     "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACQAwCdASoOABQAPzGAt1KuqCUisAgB0CYJYwDE2AsYGNRRTqAAAPxLP6ogvfgSaAU0g5u79/i/vJ6RUod/lZPLiLPgprg4qZY7WYBDFrMgJ5w21JyHLQlMVXcSgAAA",
   "/images/founders/founders-ses.webp":
     "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwAwCdASoOABIAPzGAt1KuqCUisAgB0CYJYwCuHBaiSQeGbLA4QAD+AIlBT7uiiXucclaaudhrnh55OxIe9Jl59NcN22T+ZfNIfCYKdyA1AwUVunJRomX1YUHYMrb0WhddAAAA",
-  "/images/team/anand.webp":
-    "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBQCdASoOABEAPzGAt1MuqCUisAgB0CYJbACdMoMYPYCjAPUAAqaNg+cZHBGWp15UAPx3iI7Q9lGho0y+H9M2qB1u/9mobbrVC7lKXFLinsFM37Hl32E75Ug/U69K94GE5u7EylNmykUuTpj2giAJiAe9BMhhIcq8811RS9rMKTf7u3BEQ0AA",
-  "/images/team/atchaya-t.webp":
-    "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQBACdASoOABEAPzGAt1MuqCUisAgB0CYJbACdMoMjknA3AACajBFSmzClCSAA/gTC6ksOxrVhI9pCyjXimMdgrKvJEFRiAYKcfP1jzk0b524UUo5MUjh7YyRXOFL68H4sDwicjCJOYh85+e2ll9sAAAA=",
-  "/images/team/deepak.webp":
-    "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABQBACdASoOABEAPzGAt1KuqCUisAgB0CYJbACdMoMYJgAyQABg2TKB73YAAP60DeR9YLhtkDWoEanFVDeNtTFTTh2zQ34RPH6tAb1yaLUHD0P5EO1HNR+sO3zggk23ViaR0C3X16VPhiwEJVfmLiEPT7r4Kjo8H/kSvUTP5N9xpo/8iV6iZ/IAAAA=",
-  "/images/team/lakshmi-priyanka-subramanian.webp":
-    "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACQAwCdASoOABEAPzGAt1KuqCUisAgB0CYJQAAIMgSw25Xlay4wAP3eN1MCWxr/2R827V1fKaIrm+RHtjaUZ9I0M5ZD99/MMIXqClvPwjurAAAA",
-  "/images/team/sanjay-k.webp":
-    "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADQBACdASoOABEAPzGAt1KuqCUisAgB0CYJbACdMoR3JxgaAAT6/VhvPcrG4FL9sAD+lMeRhIkY6HWXiKrUmLaqSm/ogjgWESepva/kwct/KPL+Zjd5RPjhULLpBXEvPLnlqEXSV62lghwR9edr4+oCMXZx6X0+oCMXaTiP/5HxGUgBa0Vf8l2hmPgAAA==",
-  "/images/team/subramanian.webp":
-    "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAwCdASoOABEAPzGAt1KuqCUisAgB0CYJQBgbhAx+OI5F4qlDAAD8jUQrOSGW0q8IAPJ62KOWH27KsOhNj44d5ugVes6jG6LdBYbyMQAAAA==",
-  "/images/team/vinoth.webp":
-    "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBQCdASoOABEAPzGAt1MuqCUisAgB0CYJbACdMoR8jcZ7oB1gAE18PZEpIUi3/1CHAADOPT/gEMhdvkaOa7WcNTou/NiI1onnTU2NL667T/Wjw66hgUTKRCP4jmVRbMYojVC2gBvztY25FIGup4jvkiQP2IxlxlamTG0Tw18K6bmhtnv1wNLdh2CxkQAA",
-  "/images/team/viswabujithan.webp":
-    "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAwCdASoOABEAPzGAt1KuqCUisAgB0CYJQBOgBApkdJynJQpHZoYA/sPSLRU7gmVhg5X8bA5xxJBFplajM1rMVLKI/IvwtWluZZ/7izGSqIarv9X6AkAA",
+  "/images/team/akkash-raj.webp":
+    "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoOABEAPzGAt1KuqCUisAgB0CYJbAC06A9W1LJqMEhB7wAA/iXK042kPHeda2b9ySOXF9JuQT3JmqrDkACmc/3YSprMpD9gPK4d86wPGcVYvoBBAYm44rdw3TUd9mY2TwAAAA==",
+  "/images/team/anand-2026.webp":
+    "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwBACdASoOABEAPzGAt1MuqCUisAgB0CYJZACdIL/CyzGZY40lfikMYoAA/sCrfG77nS+YG5xm1wTA5s9J40uqP79nwK8ImUMKBvT8RyWS6kbjQDoPMpEnwZhJfVAA",
+  "/images/team/atchaya-t-2026.webp":
+    "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoOABEAPzGAt1MuqCUisAgB0CYJbACdMoACau3psiSy0sl0oAD+J1h97LTn7ejaLCl16zVrjyvHd8vApQTrIj+ei2BGd0cInv+XKNa/xM0R3gMZ6jmbr1JxMxqwy8bt2x4xSqHPgAA=",
+  "/images/team/deepak-2026.webp":
+    "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASoOABEAPzGAt1KuqCUisAgB0CYJbACdACL+syrBGJF4hi5zAAD+JXsISsGxOYsFvox6LFb9u+LMOjwQM1xxQTmrFt1d+cZCe2ReiOyY+fAJ3gs4o/iZpjPG/RMcvhZ2zVHzWCdhcAAAAA==",
+  "/images/team/karthik-baskaran.webp":
+    "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoOABEAPzGAt1KuqCUisAgB0CYJagCdABjbBL2iSZZmzvAA9dZmrlDQxdFVcMW7k2rqfJ1XLFzY+3x1rCKohtuLODbzqUZntlS3BrUk0kqLx4HSDqO33qgAAAA=",
+  "/images/team/lakshmi-priyanka-subramanian-2026.webp":
+    "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoOABEAPzGAt1KuqCUisAgB0CYJZgCdMoMxgCTtBYXy85OEAP452bn8GvMl0HZ6OfzvSg1t1quKSLsbrqIXpT6+8MihwWe6bBNva24500lqts4DGccqcEP1B4Ck2htgAAA=",
+  "/images/team/sanjay-k-2026.webp":
+    "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBACdASoOABEAPzGAt1MuqCUisAgB0CYJbACdIKrwgfqqBChhppLQmoAAzjFFEEHldby2DqX/dypHGcnBXWqM0bgCkvY4kI7G1t+CKu84CgeT2oFX0SwqiAcGfwGtYBo1BxuF9ZngFpOeEoVtzCQuhMbpoAAA",
+  "/images/team/subramanian-2026.webp":
+    "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBACdASoOABEAPzGAt1KuqCUisAgB0CYJbACdMoR3ACarj+xZy5b6TbAAAMex4+XQ0QMgO0uaPruAbodownxnxYVWR5Wr2auneJF7QDENp197H/SSUwL5T/+xBxK0PSB0QE/IuSIOo0AA",
+  "/images/team/vignesh.webp":
+    "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASoOABEAPzGAt1KuqCUisAgB0CYJbACdMoAB7kL8pIPdeXrgAP4le6qsc8WaGyioEi9InSKsoVbVTzhr/fx1bl0Ko2pb00wCUu3yOs+27LdtmirmbIi1x7yoM2bE0SAA",
+  "/images/team/vinoth-2026.webp":
+    "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoOABEAPzGAt1MuqCUisAgB0CYJbACdMoADYfOYBBdUb3FgAPulShbuctettxKZe6k0qYdbNLCnRSPkyK59/E7duvPQbFzQcY0ZPv6RcPSi0cjDodBAghmrAAA=",
+  "/images/team/viswabujithan-2026.webp":
+    "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoOABEAPzGAt1KuqCUisAgB0CYJbACdEfqgMlN/EJCECOhsAP6mwaRJ03w1f9rDaHn9driZ6RavFGX6DuRI3zqc7XSSo63fR4hDawkuuQK8AYoKf2AfI5rkHJqlO49cmpn+ZzE5mAAAAA==",
 };
 
 /** The placeholder for a public image path, or undefined if it has none. */

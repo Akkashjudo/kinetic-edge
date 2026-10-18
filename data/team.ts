@@ -36,20 +36,20 @@ export const team: TeamMember[] = [
     role: "Founder & Managing Director",
     group: "Leadership",
     expertise: "Sports Science graduate",
-    image: "/images/team/deepak.webp",
+    image: "/images/team/deepak-2026.webp",
   },
   {
     name: "Lakshmi Priyanka Subramanian S",
     role: "Co-Founder",
     group: "Leadership",
     expertise: "Professional badminton player",
-    image: "/images/team/lakshmi-priyanka-subramanian.webp",
+    image: "/images/team/lakshmi-priyanka-subramanian-2026.webp",
   },
   {
     name: "Subramanian",
     role: "Executive Director",
     group: "Leadership",
-    image: "/images/team/subramanian.webp",
+    image: "/images/team/subramanian-2026.webp",
   },
 
   // ── Sport Science ───────────────────────────────────────────────────────
@@ -57,7 +57,7 @@ export const team: TeamMember[] = [
     name: "T. Atchaya",
     role: "Head — Sport Science",
     group: "Sport Science",
-    image: "/images/team/atchaya-t.webp",
+    image: "/images/team/atchaya-t-2026.webp",
   },
 
   // ── Strength & Conditioning ─────────────────────────────────────────────
@@ -65,30 +65,35 @@ export const team: TeamMember[] = [
     name: "K. Sanjay",
     role: "Head — Strength & Conditioning",
     group: "Strength & Conditioning",
-    image: "/images/team/sanjay-k.webp",
+    image: "/images/team/sanjay-k-2026.webp",
   },
   {
     name: "Viswabujithan",
     role: "Senior — Strength & Conditioning Coach",
     group: "Strength & Conditioning",
-    image: "/images/team/viswabujithan.webp",
+    image: "/images/team/viswabujithan-2026.webp",
   },
   {
     name: "Vinoth",
     role: "Associate — Strength & Conditioning Coach",
     group: "Strength & Conditioning",
-    image: "/images/team/vinoth.webp",
+    image: "/images/team/vinoth-2026.webp",
   },
   {
     name: "Anand",
     role: "Associate — Strength & Conditioning Coach",
     group: "Strength & Conditioning",
-    image: "/images/team/anand.webp",
+    // New filename on purpose: replacing a photograph at its existing path
+    // leaves every repeat visitor on the cached old one for up to a week
+    // (and the image optimiser on its cached variant for up to a month).
+    // When you swap a portrait, change the filename with it.
+    image: "/images/team/anand-2026.webp",
   },
   {
     name: "Vignesh",
     role: "Associate — Strength & Conditioning Coach",
     group: "Strength & Conditioning",
+    image: "/images/team/vignesh.webp",
   },
 
   // ── Physiotherapy ───────────────────────────────────────────────────────
@@ -96,6 +101,7 @@ export const team: TeamMember[] = [
     name: "Karthik Baskaran",
     role: "Head Physiotherapist",
     group: "Physiotherapy",
+    image: "/images/team/karthik-baskaran.webp",
   },
 
   // ── Nutrition ───────────────────────────────────────────────────────────
@@ -110,6 +116,7 @@ export const team: TeamMember[] = [
     name: "Akkash Raj",
     role: "Social Media Manager",
     group: "Operations",
+    image: "/images/team/akkash-raj.webp",
   },
 ];
 

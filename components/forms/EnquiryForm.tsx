@@ -21,11 +21,57 @@ import { WhatsAppIcon } from "@/components/ui/icons";
  */
 const ENDPOINT = process.env.NEXT_PUBLIC_ENQUIRY_ENDPOINT;
 
-/** The four services, then the two enquiries that are not a service. */
+/**
+ * The service pages, then the two offerings the client asked for on
+ * 5 Dec 2026 that do not have a page of their own yet, then the two enquiries
+ * that are not a service at all.
+ *
+ * `Online Coaching` and `Nutrition` are listed here deliberately even though
+ * neither is a `data/services.ts` entry — people enquire about both. Delete the
+ * literals once either becomes a real service page, or the option will appear
+ * twice.
+ */
 const SERVICE_OPTIONS = [
   ...services.map((service) => service.title),
+  "Online Coaching",
+  "Nutrition",
   "KE Education",
   "General Enquiry",
+];
+
+/**
+ * Dialling codes for the country-code selector. India first, then the places
+ * the client's athletes actually travel to and train from. Not a complete list
+ * — add a code when someone needs it.
+ */
+const COUNTRY_CODES = [
+  { code: "+91", iso: "IN", label: "India" },
+  { code: "+1", iso: "US", label: "USA / Canada" },
+  { code: "+44", iso: "GB", label: "United Kingdom" },
+  { code: "+61", iso: "AU", label: "Australia" },
+  { code: "+65", iso: "SG", label: "Singapore" },
+  { code: "+60", iso: "MY", label: "Malaysia" },
+  { code: "+971", iso: "AE", label: "UAE" },
+  { code: "+974", iso: "QA", label: "Qatar" },
+  { code: "+966", iso: "SA", label: "Saudi Arabia" },
+  { code: "+94", iso: "LK", label: "Sri Lanka" },
+  { code: "+977", iso: "NP", label: "Nepal" },
+  { code: "+880", iso: "BD", label: "Bangladesh" },
+  { code: "+49", iso: "DE", label: "Germany" },
+  { code: "+33", iso: "FR", label: "France" },
+  { code: "+34", iso: "ES", label: "Spain" },
+  { code: "+39", iso: "IT", label: "Italy" },
+  { code: "+45", iso: "DK", label: "Denmark" },
+  { code: "+46", iso: "SE", label: "Sweden" },
+  { code: "+41", iso: "CH", label: "Switzerland" },
+  { code: "+420", iso: "CZ", label: "Czechia" },
+  { code: "+81", iso: "JP", label: "Japan" },
+  { code: "+82", iso: "KR", label: "South Korea" },
+  { code: "+86", iso: "CN", label: "China" },
+  { code: "+66", iso: "TH", label: "Thailand" },
+  { code: "+62", iso: "ID", label: "Indonesia" },
+  { code: "+64", iso: "NZ", label: "New Zealand" },
+  { code: "+27", iso: "ZA", label: "South Africa" },
 ];
 
 const CONTACT_METHODS = ["WhatsApp", "Phone call"];
@@ -34,6 +80,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 
 const initialState = {
   name: "",
+  dialCode: COUNTRY_CODES[0].code,
   phone: "",
   whatsapp: "",
   age: "",
@@ -59,8 +106,8 @@ export function EnquiryForm({ defaultService }: { defaultService?: string }) {
       "New enquiry — Kinetic Edge",
       "",
       `Name: ${values.name}`,
-      `Phone: ${values.phone}`,
-      values.whatsapp ? `WhatsApp: ${values.whatsapp}` : null,
+      `Phone: ${values.dialCode} ${values.phone}`,
+      values.whatsapp ? `WhatsApp: ${values.dialCode} ${values.whatsapp}` : null,
       values.age ? `Age: ${values.age}` : null,
       values.sport ? `Sport / Activity: ${values.sport}` : null,
       values.service ? `Service: ${values.service}` : null,
@@ -107,20 +154,57 @@ export function EnquiryForm({ defaultService }: { defaultService?: string }) {
           onChange={set("name")}
           autoComplete="name"
         />
-        <Field
-          id="phone"
-          label="Phone number"
-          type="tel"
-          required
-          value={values.phone}
-          onChange={set("phone")}
-          autoComplete="tel"
-          inputMode="tel"
-        />
+        {/* Country code and number are one field to the visitor, so the label
+            belongs to the number input and the select carries its own
+            sr-only label rather than a second visible one. */}
+        <div className="group grid gap-2">
+          <label
+            htmlFor="phone"
+            className="ke-label text-steel transition-colors group-focus-within:text-accent-ink"
+          >
+            Phone number <span className="text-accent-ink">*</span>
+          </label>
+          <div className="flex gap-2">
+            <label htmlFor="dialCode" className="sr-only">
+              Country dialling code
+            </label>
+            {/* Width lives on the wrapper: `fieldClasses` already sets w-full
+                and `cn` joins rather than merges, so a width on the select
+                itself loses to it. */}
+            <div className="w-[6.5rem] shrink-0">
+              <select
+                id="dialCode"
+                name="dialCode"
+                value={values.dialCode}
+                onChange={(event) => set("dialCode")(event.target.value)}
+                className={fieldClasses}
+              >
+                {COUNTRY_CODES.map((country) => (
+                  <option key={country.code} value={country.code}>
+                    {country.code} {country.iso}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="min-w-0 flex-1">
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                required
+                value={values.phone}
+                onChange={(event) => set("phone")(event.target.value)}
+                autoComplete="tel-national"
+                inputMode="tel"
+                className={fieldClasses}
+              />
+            </div>
+          </div>
+        </div>
         <Field
           id="whatsapp"
           label="WhatsApp number"
-          hint="If different from your phone number"
+          hint="If different — same country code"
           type="tel"
           value={values.whatsapp}
           onChange={set("whatsapp")}

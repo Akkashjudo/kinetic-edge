@@ -9,6 +9,10 @@ import type { Audience, Programme } from "@/lib/types";
  * rather than an assumption.
  *
  * NO PRICING. None has been supplied, and none may be inferred.
+ *
+ * Corrections from the client, 5 Dec 2026: Group High Performance runs 5–6
+ * athletes per batch (was 10), and High Performance PRO includes two percussion
+ * therapy sessions.
  */
 export const programmes: Programme[] = [
   {
@@ -21,7 +25,7 @@ export const programmes: Programme[] = [
     specs: {
       frequency: "4 sessions / week",
       duration: "60–75 min",
-      ratio: "Up to 10 athletes per batch",
+      ratio: "Up to 5–6 athletes per batch",
       individualisation: "Individual progressions & regressions",
     },
     inclusions: [
@@ -69,7 +73,7 @@ export const programmes: Programme[] = [
       "Individual specific, tailor-made programs",
       "Tournament follow-ups & virtual training during tour travel",
       "Sports science tech incorporation",
-      "Percussion Therapy",
+      "2 × Percussion Therapy",
       "3 × Compression boots",
     ],
     accent: "performance",

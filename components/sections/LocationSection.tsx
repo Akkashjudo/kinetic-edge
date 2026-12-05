@@ -6,6 +6,7 @@ import { Figure } from "@/components/ui/Figure";
 import { Reveal, RevealMask } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WhatsAppIcon } from "@/components/ui/icons";
+import { OpeningHours } from "@/components/ui/OpeningHours";
 
 /**
  * Both centres.
@@ -83,28 +84,13 @@ export function LocationSection({
                   </p>
                 </address>
 
-                {/* Hours are verified for this address only. */}
+                {/* Centre 01's own hours. Centre 02 has its own set below. */}
                 <div className="mt-8 border-t border-line pt-7">
                   <h3 className="ke-label mb-5 flex items-center gap-2 text-steel">
                     <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                     Opening hours
                   </h3>
-                  <dl className="space-y-3">
-                    {site.hours.map((slot) => (
-                      <div key={slot.days} className="flex items-baseline gap-4">
-                        <dt className="ke-body-sm shrink-0 text-steel">
-                          {slot.days}
-                        </dt>
-                        <span
-                          aria-hidden="true"
-                          className="min-w-4 flex-1 translate-y-[-0.25rem] border-b border-dotted border-line"
-                        />
-                        <dd className="shrink-0 font-mono text-base tabular-nums tracking-tight text-ink md:text-lg">
-                          {slot.time}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
+                  <OpeningHours slots={site.hours} />
                 </div>
 
                 <div className="mt-auto pt-8">
@@ -158,6 +144,14 @@ export function LocationSection({
                   The clinical environment — assessment, treatment and progressive
                   rehabilitation, through to a criteria-based return to sport.
                 </p>
+
+                <div className="mt-8 border-t border-line pt-7">
+                  <h3 className="ke-label mb-5 flex items-center gap-2 text-steel">
+                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                    Opening hours
+                  </h3>
+                  <OpeningHours slots={site.hoursRehab} />
+                </div>
 
                 <div className="mt-auto pt-8">
                   <CTAButton href={site.rehab.maps} external variant="primary">

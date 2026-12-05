@@ -75,27 +75,75 @@ export function PartnerSection({
   );
 }
 
-/** The homepage band — one quiet line, generous space around the marks. */
+/**
+ * The homepage band.
+ *
+ * With several partners this is a heading on the left and a row of marks on the
+ * right. With ONE it is not: `justify-between` pushed a single small logo to
+ * the far edge and left a quarter of the screen empty between the two, which is
+ * what the client saw as unbalanced. Below two partners the band centres
+ * instead — label, heading, mark, role stacked on the axis — so it reads as a
+ * composition rather than as a row missing its other half.
+ *
+ * It rebalances on its own as partners are added; nothing here is hardcoded to
+ * the current count.
+ */
 function PartnerStrip({ index }: { index: string }) {
+  const solo = partners.length < 2;
+
   return (
     <section data-accent="performance" className="ke-section-tight bg-paper">
       <Container>
-        <div className="flex flex-col items-start gap-10 border-y border-line py-10 sm:flex-row sm:items-center sm:justify-between sm:gap-14 lg:py-12">
+        <div
+          className={cn(
+            "flex flex-col border-y border-line py-10 lg:py-12",
+            solo
+              ? "items-center gap-8 text-center"
+              : "items-start gap-10 sm:flex-row sm:items-center sm:justify-between sm:gap-14",
+          )}
+        >
           <Reveal>
-            <SectionLabel index={index} className="mb-4">
+            <SectionLabel
+              index={index}
+              className={cn("mb-4", solo && "justify-center")}
+            >
               Partners
             </SectionLabel>
-            <h2 className="ke-h3 max-w-[16ch] text-ink">The kit behind the work.</h2>
+            <h2
+              className={cn(
+                "ke-h3 text-ink",
+                solo ? "max-w-[22ch]" : "max-w-[16ch]",
+              )}
+            >
+              The kit behind the work.
+            </h2>
           </Reveal>
 
-          <Reveal delay={0.06} className="w-full sm:w-auto">
-            <ul className="flex flex-wrap items-center gap-x-12 gap-y-8">
+          <Reveal delay={0.06} className={cn(!solo && "w-full sm:w-auto")}>
+            <ul
+              className={cn(
+                "flex flex-wrap items-center",
+                solo
+                  ? "justify-center gap-x-7 gap-y-5"
+                  : "gap-x-12 gap-y-8",
+              )}
+            >
               {partners.map((partner) => (
-                <li key={partner.name} className="group flex items-center gap-6">
+                <li
+                  key={partner.name}
+                  className={cn(
+                    "group flex items-center",
+                    solo ? "gap-5" : "gap-6",
+                  )}
+                >
                   <PartnerLogo
                     partner={partner}
                     className="w-auto"
                     imageClassName="opacity-80 transition-opacity duration-300 group-hover:opacity-100"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={cn("h-7 w-px bg-line", !solo && "hidden")}
                   />
                   <span className="ke-label text-steel">{partner.role}</span>
                 </li>

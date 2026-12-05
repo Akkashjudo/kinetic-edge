@@ -9,8 +9,9 @@ import { services } from "./services";
  * built to render correctly without it.
  *
  * Centre 02's address WAS supplied by the client on 28 Aug 2026 and is now
- * published — see `rehab` below. Its hours and any separate phone number are
- * still unverified and remain absent.
+ * published — see `rehab` below. Its OPENING HOURS were supplied on
+ * 5 Dec 2026 and are published too; a separate phone number is still
+ * unverified and remains absent.
  */
 
 const PHONE_E164 = "+917010053659";
@@ -95,9 +96,8 @@ export const site = {
    * that link with an unverified "A, Pagadala" prefix removed at the client's
    * direction.
    *
-   * Deliberately absent: separate opening hours and a separate telephone number.
-   * Neither has been verified for this address, so neither is published — the
-   * hours shown on the site remain the ones verified for Centre 01.
+   * Opening hours arrived on 5 Dec 2026 and are in `hoursRehab`. A separate
+   * telephone number is still unverified and remains absent.
    */
   rehab: {
     name: "Kinetic Edge Fitness & Rehabilitation Centre",
@@ -113,19 +113,40 @@ export const site = {
     maps: "https://maps.app.goo.gl/VFyJskUubidjYmc4A",
   },
 
+  /**
+   * OPENING HOURS — corrected by the client on 5 Dec 2026, per centre.
+   *
+   * Both centres run a split day. The client's correction states Monday to
+   * Saturday for both and says nothing about Sunday, so Sunday is not listed:
+   * the previous "Sunday 07:00 — 12:00" row was superseded and is not
+   * reinstated on a guess. Add a Sunday row here only when the client confirms
+   * one — and if they confirm both centres are closed on Sunday, say so
+   * explicitly rather than leaving the day silent.
+   */
   hours: [
-    { days: "Monday — Saturday", time: "06:00 — 21:30" },
-    { days: "Sunday", time: "07:00 — 12:00" },
+    { days: "Monday — Saturday", times: ["05:00 — 11:00", "15:00 — 21:00"] },
   ],
 
-  /** schema.org openingHoursSpecification source data. */
+  /** Centre 02. Same split-day shape, different windows. */
+  hoursRehab: [
+    { days: "Monday — Saturday", times: ["06:00 — 10:00", "16:00 — 20:00"] },
+  ],
+
+  /**
+   * schema.org openingHoursSpecification source data — Centre 01, which is the
+   * address the LocalBusiness entry describes.
+   */
   openingHours: [
     {
       days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      opens: "06:00",
-      closes: "21:30",
+      opens: "05:00",
+      closes: "11:00",
     },
-    { days: ["Sunday"], opens: "07:00", closes: "12:00" },
+    {
+      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "15:00",
+      closes: "21:00",
+    },
   ],
 
   areasServed: [

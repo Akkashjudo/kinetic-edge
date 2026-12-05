@@ -13,6 +13,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { WhatsAppIcon } from "@/components/ui/icons";
+import { OpeningHours } from "@/components/ui/OpeningHours";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { LocationSection } from "@/components/sections/LocationSection";
 import { FaqSection } from "@/components/sections/FaqSection";
@@ -156,21 +157,15 @@ export default function ContactPage() {
                     {site.phone.display}
                   </a>
 
-                  {/* Hours are verified for Centre 01 only. */}
+                  {/* Each centre keeps its own hours — both run a split day. */}
                   <p className="ke-label mt-7 text-steel">Centre 01 hours</p>
-                  <dl className="mt-4 space-y-2.5">
-                    {site.hours.map((slot) => (
-                      <div
-                        key={slot.days}
-                        className="flex items-baseline justify-between gap-6 border-b border-line pb-2.5 last:border-b-0"
-                      >
-                        <dt className="text-[0.875rem] text-steel">{slot.days}</dt>
-                        <dd className="font-mono text-[0.8125rem] tabular-nums text-ink">
-                          {slot.time}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
+                  <OpeningHours
+                    slots={site.hours}
+                    className="mt-4 border-b border-line pb-4"
+                  />
+
+                  <p className="ke-label mt-6 text-steel">Centre 02 hours</p>
+                  <OpeningHours slots={site.hoursRehab} className="mt-4" />
                 </div>
               </div>
             </Reveal>

@@ -6,14 +6,15 @@ import { footerLinks, site, socialLinks } from "@/data/site";
 import { Container } from "@/components/ui/Container";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { Logo } from "@/components/ui/Logo";
+import { OpeningHours } from "@/components/ui/OpeningHours";
 import { WhatsAppIcon } from "@/components/ui/icons";
 
 /**
  * No email address is published anywhere in the footer — none exists.
  * Phone and WhatsApp are the contact routes.
  *
- * Both centres are listed. Opening hours are verified for Centre 01 only, so
- * they sit under Centre 01 and nowhere else.
+ * Both centres are listed, each with its own opening hours — the client
+ * supplied Centre 02's on 5 Dec 2026.
  */
 export function Footer() {
   const year = new Date().getFullYear();
@@ -133,14 +134,10 @@ export function Footer() {
             <p className="ke-label mt-5 border-t border-white/10 pt-4 text-steel-400">
               Centre 01 hours
             </p>
-            <dl className="mt-3 space-y-1.5 text-[0.8125rem]">
-              {site.hours.map((slot) => (
-                <div key={slot.days} className="flex justify-between gap-4">
-                  <dt className="text-steel-400">{slot.days}</dt>
-                  <dd className="tabular-nums text-white/80">{slot.time}</dd>
-                </div>
-              ))}
-            </dl>
+            <OpeningHours slots={site.hours} tone="dark" className="mt-3 space-y-2" />
+
+            <p className="ke-label mt-5 text-steel-400">Centre 02 hours</p>
+            <OpeningHours slots={site.hoursRehab} tone="dark" className="mt-3 space-y-2" />
 
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
               {socialLinks.map((link) => (
